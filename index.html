@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VR Solar System</title>
+
+    <!-- A-Frame -->
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+<a-scene
+    background="color: #000010"
+    renderer="antialias: true; colorManagement: true"
+    vr-mode-ui="enabled: true">
+
+    <!-- ========================= -->
+    <!-- LIGHTING -->
+    <!-- ========================= -->
+
+    <a-light
+        type="ambient"
+        intensity="0.35">
+    </a-light>
+
+    <a-light
+        type="point"
+        position="0 2 -5"
+        intensity="2.5"
+        distance="30">
+    </a-light>
+
+
+    <!-- ========================= -->
+    <!-- STAR BACKGROUND -->
+    <!-- ========================= -->
+
+    <a-sky color="#000010"></a-sky>
+
+
+    <!-- ========================= -->
+    <!-- SUN -->
+    <!-- ========================= -->
+
+    <a-sphere
+        id="sun"
+        position="0 1.5 -5"
+        radius="1"
+        color="#FDB813"
+        material="emissive: #FDB813; emissiveIntensity: 0.8">
+
+        <a-text
+            value="SUN"
+            position="0 1.3 0"
+            align="center"
+            width="3"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- ========================= -->
+    <!-- ORBIT PATHS -->
+    <!-- ========================= -->
+
+    <!-- Mercury -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="1.3"
+        radius-outer="1.31"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Venus -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="2.0"
+        radius-outer="2.01"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Earth -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="2.8"
+        radius-outer="2.81"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Mars -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="3.7"
+        radius-outer="3.71"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Jupiter -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="5.0"
+        radius-outer="5.01"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Saturn -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="6.5"
+        radius-outer="6.51"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Uranus -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="8.0"
+        radius-outer="8.01"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+    <!-- Neptune -->
+    <a-ring
+        position="0 1.5 -5"
+        radius-inner="9.5"
+        radius-outer="9.51"
+        rotation="90 0 0"
+        color="#777777">
+    </a-ring>
+
+
+    <!-- ========================= -->
+    <!-- PLANETS -->
+    <!-- ========================= -->
+
+    <!-- MERCURY -->
+    <a-sphere
+        id="mercury"
+        class="planet clickable"
+        data-name="Mercury"
+        data-info="Mercury is the closest planet to the Sun."
+        radius="0.18"
+        color="#A9A9A9"
+        position="1.3 1.5 -5">
+
+        <a-text
+            value="Mercury"
+            position="0 0.35 0"
+            align="center"
+            width="2"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- VENUS -->
+    <a-sphere
+        id="venus"
+        class="planet clickable"
+        data-name="Venus"
+        data-info="Venus is the second planet from the Sun."
+        radius="0.28"
+        color="#D9A441"
+        position="2.0 1.5 -5">
+
+        <a-text
+            value="Venus"
+            position="0 0.45 0"
+            align="center"
+            width="2"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- EARTH -->
+    <a-sphere
+        id="earth"
+        class="planet clickable"
+        data-name="Earth"
+        data-info="Earth is the third planet from the Sun and the only known planet with life."
+        radius="0.32"
+        color="#2E6FDD"
+        position="2.8 1.5 -5">
+
+        <a-text
+            value="Earth"
+            position="0 0.5 0"
+            align="center"
+            width="2"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- MARS -->
+    <a-sphere
+        id="mars"
+        class="planet clickable"
+        data-name="Mars"
+        data-info="Mars is the fourth planet from the Sun and is known as the Red Planet."
+        radius="0.25"
+        color="#C1440E"
+        position="3.7 1.5 -5">
+
+        <a-text
+            value="Mars"
+            position="0 0.4 0"
+            align="center"
+            width="2"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- JUPITER -->
+    <a-sphere
+        id="jupiter"
+        class="planet clickable"
+        data-name="Jupiter"
+        data-info="Jupiter is the largest planet in our Solar System."
+        radius="0.65"
+        color="#C88B3A"
+        position="5.0 1.5 -5">
+
+        <a-text
+            value="Jupiter"
+            position="0 0.85 0"
+            align="center"
+            width="2.5"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- SATURN -->
+    <a-entity
+        id="saturn"
+        class="planet clickable"
+        data-name="Saturn"
+        data-info="Saturn is famous for its beautiful ring system."
+        position="6.5 1.5 -5">
+
+        <a-sphere
+            radius="0.55"
+            color="#D6B77A">
+        </a-sphere>
+
+        <!-- Saturn Ring -->
+        <a-ring
+            radius-inner="0.75"
+            radius-outer="1.05"
+            rotation="90 0 0"
+            color="#C8A96B">
+        </a-ring>
+
+        <a-text
+            value="Saturn"
+            position="0 0.9 0"
+            align="center"
+            width="2.5"
+            color="white">
+        </a-text>
+
+    </a-entity>
+
+
+    <!-- URANUS -->
+    <a-sphere
+        id="uranus"
+        class="planet clickable"
+        data-name="Uranus"
+        data-info="Uranus is the seventh planet and rotates on its side."
+        radius="0.42"
+        color="#7FDBE5"
+        position="8.0 1.5 -5">
+
+        <a-text
+            value="Uranus"
+            position="0 0.65 0"
+            align="center"
+            width="2.2"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- NEPTUNE -->
+    <a-sphere
+        id="neptune"
+        class="planet clickable"
+        data-name="Neptune"
+        data-info="Neptune is the eighth and farthest major planet from the Sun."
+        radius="0.42"
+        color="#4169E1"
+        position="9.5 1.5 -5">
+
+        <a-text
+            value="Neptune"
+            position="0 0.65 0"
+            align="center"
+            width="2.2"
+            color="white">
+        </a-text>
+
+    </a-sphere>
+
+
+    <!-- ========================= -->
+    <!-- INFORMATION PANEL -->
+    <!-- ========================= -->
+
+    <a-entity
+        id="infoPanel"
+        position="0 3 -4">
+
+        <a-plane
+            width="4"
+            height="1.5"
+            color="#111111"
+            opacity="0.9">
+        </a-plane>
+
+        <a-text
+            id="planetName"
+            value="VR SOLAR SYSTEM"
+            position="0 0.35 0.02"
+            align="center"
+            width="5"
+            color="#FFD700">
+        </a-text>
+
+        <a-text
+            id="planetInfo"
+            value="Point at a planet and select it to learn more."
+            position="0 -0.15 0.02"
+            align="center"
+            width="3.5"
+            color="white">
+        </a-text>
+
+    </a-entity>
+
+
+    <!-- ========================= -->
+    <!-- CAMERA -->
+    <!-- ========================= -->
+
+    <a-entity
+        id="player"
+        position="0 1.6 3">
+
+        <a-camera
+            look-controls="enabled: true">
+        </a-camera>
+
+    </a-entity>
+
+
+    <!-- ========================= -->
+    <!-- META QUEST 3S CONTROLLERS -->
+    <!-- ========================= -->
+
+    <!-- Left Controller -->
+    <a-entity
+        id="leftHand"
+        laser-controls="hand: left"
+        raycaster="objects: .clickable; far: 20">
+    </a-entity>
+
+
+    <!-- Right Controller -->
+    <a-entity
+        id="rightHand"
+        laser-controls="hand: right"
+        raycaster="objects: .clickable; far: 20">
+    </a-entity>
+
+
+    <!-- ========================= -->
+    <!-- DESKTOP MOUSE CURSOR -->
+    <!-- ========================= -->
+
+    <a-entity
+        cursor="rayOrigin: mouse"
+        raycaster="objects: .clickable">
+    </a-entity>
+
+
+    <!-- ========================= -->
+    <!-- GROUND -->
+    <!-- ========================= -->
+
+    <a-plane
+        position="0 0 -5"
+        rotation="-90 0 0"
+        width="30"
+        height="30"
+        color="#050505">
+    </a-plane>
+
+
+    <!-- ========================= -->
+    <!-- LIGHT -->
+    <!-- ========================= -->
+
+    <a-light
+        type="directional"
+        position="0 5 0"
+        intensity="0.5">
+    </a-light>
+
+</a-scene>
+
+
+<script>
+
+    /* =========================================
+       PLANET INTERACTION
+       ========================================= */
+
+    const planets = document.querySelectorAll('.planet');
+
+    const planetName =
+        document.querySelector('#planetName');
+
+    const planetInfo =
+        document.querySelector('#planetInfo');
+
+
+    planets.forEach(function(planet) {
+
+        planet.addEventListener('click', function() {
+
+            const name =
+                planet.getAttribute('data-name');
+
+            const info =
+                planet.getAttribute('data-info');
+
+            planetName.setAttribute(
+                'value',
+                name
+            );
+
+            planetInfo.setAttribute(
+                'value',
+                info
+            );
+
+        });
+
+    });
+
+
+    /* =========================================
+       PLANET REVOLUTION
+       ========================================= */
+
+    const sunX = 0;
+    const sunY = 1.5;
+    const sunZ = -5;
+
+
+    const orbitData = {
+
+        mercury: {
+            radius: 1.3,
+            speed: 1.6,
+            angle: 0
+        },
+
+        venus: {
+            radius: 2.0,
+            speed: 1.2,
+            angle: 1
+        },
+
+        earth: {
+            radius: 2.8,
+            speed: 1.0,
+            angle: 2
+        },
+
+        mars: {
+            radius: 3.7,
+            speed: 0.8,
+            angle: 3
+        },
+
+        jupiter: {
+            radius: 5.0,
+            speed: 0.55,
+            angle: 4
+        },
+
+        saturn: {
+            radius: 6.5,
+            speed: 0.4,
+            angle: 5
+        },
+
+        uranus: {
+            radius: 8.0,
+            speed: 0.3,
+            angle: 0
+        },
+
+        neptune: {
+            radius: 9.5,
+            speed: 0.22,
+            angle: 1
+        }
+
+    };
+
+
+    /* =========================================
+       ANIMATION LOOP
+       ========================================= */
+
+    let previousTime = 0;
+
+
+    function animate(time) {
+
+        if (!previousTime) {
+            previousTime = time;
+        }
+
+        const delta =
+            (time - previousTime) / 1000;
+
+        previousTime = time;
+
+
+        Object.keys(orbitData).forEach(function(id) {
+
+            const data = orbitData[id];
+
+            const planet =
+                document.querySelector('#' + id);
+
+            if (!planet) return;
+
+
+            /* Update orbit angle */
+
+            data.angle +=
+                data.speed * delta;
+
+
+            /* Calculate position */
+
+            const x =
+                sunX +
+                Math.cos(data.angle) *
+                data.radius;
+
+
+            const z =
+                sunZ +
+                Math.sin(data.angle) *
+                data.radius;
+
+
+            /* Move planet */
+
+            planet.setAttribute(
+                'position',
+                {
+                    x: x,
+                    y: sunY,
+                    z: z
+                }
+            );
+
+        });
+
+
+        requestAnimationFrame(animate);
+
+    }
+
+
+    requestAnimationFrame(animate);
+
+
+</script>
+
+</body>
+</html
